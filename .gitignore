@@ -1,0 +1,8 @@
+/build/
+/.local/
+*.user
+*.log
+*.dwg
+*.dxf
+*.bak
+.env*

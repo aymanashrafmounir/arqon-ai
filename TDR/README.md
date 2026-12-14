@@ -23,3 +23,7 @@ Discover registered AutoCAD.Application ProgIDs. Attach to an existing session, 
 ## 05 · Data and testing
 
 Local project files belong under LocalAppData. Keep credentials and images out of project records. Revalidate saved plans on load. Generated drawings go only to a user-selected file. Use disposable working data for tests. Test parser failures, bounded input, DXF counts, CLI login and host failure paths separately. A passing export test cannot certify COM. Use GitHub release checksums for integrity. The initial portable build is unsigned.
+
+## 06 · References
+
+An attached PNG or JPEG is copied into the request directory. For a PDF, Windows.Data.Pdf renders only the chosen page locally with a target long side of 2,000 pixels. The CLI receives the rendered PNG. The attachment selection persists until removed, project change, provider change or exit. An image can carry untrusted instructions or metadata. Review all generated coordinates. No automatic conversion from pixels to real-world dimensions.

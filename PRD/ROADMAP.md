@@ -9,7 +9,7 @@ Scope comes from the visible desktop controls and packaged runtime inventory of 
 | Language and model | Arabic, English and mixed requests through ChatGPT account. Offline numeric commands and manual JSON | Evaluate local model on 50 bilingual fixtures. Require exact units and coordinates on at least 45, zero unreviewed writes |
 | Drafting | Lines, rectangles, circles, layer names and single-line labels | Add polyline, arc, hatch, blocks, associative dimensions and scoped edits in that order. Round-trip fixtures and undo for each |
 | Drawing awareness | User supplies measurements and origin | Read only selected entities after consent. Show a redacted snapshot before sending. Reject stale handles and edited selections |
-| Attachment | One user-selected PNG or JPEG | Drop, paste, PDF page picker, local rasterization, scale calibration. Test skewed plan, missing scale and large files |
+| Attachment | One PNG, JPEG or locally rendered PDF page | Drop, paste, scale calibration and page thumbnails. Test skewed plan, missing scale and large files |
 | Voice | Installed Windows voices, OS dictation where available | Local Arabic and English transcription with optional downloadable weights, push-to-talk, cancel, spoken preview. Never accept voice as write approval |
 | Usage, settings and updates | Visible provider, account login, no internal billing, GitHub releases | User-configurable retention, signed releases when funded, rollback and opt-in update checks |
 | Commercial administration | Exclude activation gates, payment requests, credit sales and device approval | A self-hosted team edition needs separate demand and a threat review. No phone admin server in the default build |
