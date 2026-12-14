@@ -6,7 +6,7 @@ using Windows.Foundation;
 using Windows.Storage;
 using Windows.Storage.Streams;
 
-namespace CadAI {
+namespace ArqonAI {
     // Called from the background provider thread only. No PDF bytes are sent to Codex.
     static class PageReader {
         static void Wait(IAsyncInfo op, CancellationToken cancel) {

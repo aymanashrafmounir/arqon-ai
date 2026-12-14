@@ -21,7 +21,8 @@
           "y",
           "a",
           "b",
-          "text"
+          "text",
+          "args"
         ],
         "properties": {
           "kind": {
@@ -30,7 +31,16 @@
               "line",
               "rect",
               "circle",
-              "text"
+              "text",
+              "arc",
+              "polyline",
+              "closed",
+              "dim",
+              "hatch",
+              "move",
+              "copy",
+              "rotate",
+              "scale"
             ]
           },
           "layer": {
@@ -50,6 +60,12 @@
           },
           "text": {
             "type": "string"
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
           }
         }
       }

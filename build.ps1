@@ -9,8 +9,9 @@ try {
     $common = @('/nologo','/optimize+','/platform:x64','/codepage:65001','/r:System.Web.Extensions.dll',
         '/r:System.Runtime.dll','/r:System.Runtime.WindowsRuntime.dll',"/r:$meta\Windows.Data.winmd",
         "/r:$meta\Windows.Foundation.winmd","/r:$meta\Windows.Storage.winmd",
-        '/r:Microsoft.VisualBasic.dll',"/r:$($speech.FullName)",'/resource:src\plan.json,plan.json')
-    & $compiler @common /target:winexe /out:build\CadAI.exe src\*.cs
+        '/r:Microsoft.VisualBasic.dll',"/r:$($speech.FullName)",'/resource:src\plan.json,plan.json',
+        '/resource:brand\arqon.png,arqon.png','/win32icon:brand\arqon.ico','/resource:autocad\Arqon.lsp,Arqon.lsp')
+    & $compiler @common /target:winexe /out:build\ArqonAI.exe src\*.cs
     if ($LASTEXITCODE) { throw 'Compilation failed' }
     if ($Test -or $Live) {
         & $compiler @common /main:Tests /out:build\Tests.exe src\*.cs tests\Tests.cs
@@ -20,5 +21,5 @@ try {
         & .\build\Tests.exe @flags
         if ($LASTEXITCODE) { throw 'Test failure' }
     }
-    Get-FileHash build\CadAI.exe
+    Get-FileHash build\ArqonAI.exe
 } finally { Pop-Location }

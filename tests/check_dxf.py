@@ -23,5 +23,14 @@ def verify(name, expected_labels):
 
 
 verify("example", 1)
+advanced = ezdxf.readfile(Path("build/advanced.dxf"))
+audit = advanced.audit()
+assert not audit.errors and not audit.fixes
+model = advanced.modelspace()
+assert len(model) == 13 and len(model.query("LINE")) == 11
+arc, = model.query("ARC")
+assert (arc.dxf.start_angle, arc.dxf.end_angle, arc.dxf.radius) == (350, 90, 15)
+assert model.query("TEXT")[0].dxf.text == "100"
+print("advanced verified")
 if "--live" in sys.argv:
     verify("live", 0)

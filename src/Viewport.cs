@@ -4,19 +4,19 @@ using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
 
-namespace CadAI {
+namespace ArqonAI {
     public sealed class Viewport : Control {
         Plan current;
         public Plan Drawing { set { current=value; Invalidate(); } }
         public Viewport() {
             DoubleBuffered=true;
-            BackColor=Color.FromArgb(18,32,46);
+            BackColor=Color.FromArgb(12,19,40);
             AccessibleName="Model space preview";
         }
         protected override void OnPaint(PaintEventArgs e) {
             base.OnPaint(e);
             var g=e.Graphics;
-            using(var grid=new Pen(Color.FromArgb(30,49,66))) {
+            using(var grid=new Pen(Color.FromArgb(26,39,68))) {
                 for(int x=Width/2%24;x<Width;x+=24) g.DrawLine(grid,x,0,x,Height);
                 for(int y=Height/2%24;y<Height;y+=24) g.DrawLine(grid,0,y,Width,y);
             }
@@ -26,7 +26,12 @@ namespace CadAI {
                     TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter);
                 return;
             }
-            var items=current.ops.SelectMany(o=>o.Entities()).ToList();
+            if(current.ops[0].IsEdit()) {
+                TextRenderer.DrawText(g,current.ops[0]+"\nPreselect objects in AutoCAD, then confirm in Arqon AI.",Font,ClientRectangle,Color.White,
+                    TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter);
+                return;
+            }
+            var items=current.ops.SelectMany(o=>o.Flat()).ToList();
             double xmin=double.MaxValue,xmax=double.MinValue,ymin=double.MaxValue,ymax=double.MinValue;
             Action<double,double> bound=(x,y)=>{xmin=Math.Min(xmin,x);xmax=Math.Max(xmax,x);ymin=Math.Min(ymin,y);ymax=Math.Max(ymax,y);};
             foreach(var o in items) {
@@ -39,8 +44,8 @@ namespace CadAI {
             Func<double,float> X=x=>(float)((x-xmin-w/2)*scale+Width/2);
             Func<double,float> Y=y=>(float)((ymin+h/2-y)*scale+Height/2);
             g.SmoothingMode=SmoothingMode.AntiAlias;
-            using(var line=new Pen(Color.FromArgb(89,221,208),2))
-            using(var circle=new Pen(Color.FromArgb(255,190,111),2))
+            using(var line=new Pen(Color.FromArgb(0,201,255),2))
+            using(var circle=new Pen(Color.FromArgb(166,122,255),2))
             using(var font=new Font("Consolas",9)) {
                 foreach(var o in items) {
                     if(o.kind=="line") g.DrawLine(line,X(o.x),Y(o.y),X(o.a),Y(o.b));
@@ -50,7 +55,7 @@ namespace CadAI {
                 }
                 g.DrawString("WCS   /   XY",font,Brushes.LightSteelBlue,12,12);
                 g.DrawString(Op.N(w)+"  ×  "+Op.N(h)+"   drawing units",font,Brushes.LightSteelBlue,12,Height-27);
-                g.DrawString(items.Count+" entities",font,Brushes.LightSteelBlue,Width-110,12);
+                g.DrawString(current.ops.Count+" operations",font,Brushes.LightSteelBlue,Width-126,12);
             }
         }
     }
